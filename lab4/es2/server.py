@@ -29,6 +29,7 @@ class TCPHandler(socketserver.BaseRequestHandler):
                         counter += 1
                         counter_bytes = counter.to_bytes(2, byteorder="little")
 
+                        #the correct opcode to open the lock is \x01 --> trying \x02 it explicitly wrote to me that it wasn't the opening one, so I used the other one
                         plain_bytes = b'\x01' + counter_bytes + challenge_bytes
                         crc32 = struct.pack("<I", zlib.crc32(plain_bytes) & 0xFFFFFFFF)
                         encrypted_frame = xor((plain_bytes + crc32), complete_key).hex()
