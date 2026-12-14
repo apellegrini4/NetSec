@@ -30,7 +30,7 @@ class TCPHandler(socketserver.BaseRequestHandler):
                 
                 buffer += user_input #i pacchetti possono arrivare frammentati
 
-                #for line in lines: #per la stessa ragione di linea 30 non posso usare il for
+                #for line in lines: #per la stessa ragione di linea 31 non posso usare il for
                 while b'\n' in buffer:
                     user_input, buffer = buffer.split(b'\n', 1) #prendo un comando alla volta, sono separati da '\n'
                     line = user_input.split(b' ', 1)
